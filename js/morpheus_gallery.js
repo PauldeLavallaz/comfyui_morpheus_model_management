@@ -1026,7 +1026,8 @@ const MorpheusGalleryNode = {
             this.initializeNode = async () => {
                 const state = await MorpheusGalleryNode.getUiState(this.id, this.properties.morpheus_gallery_id);
                 
-                this.selectedTalentId = state.selected_talent_id || "";
+                // The workflow's saved selection wins over the per-container UI cache.
+                this.selectedTalentId = this.properties.selected_talent_id || state.selected_talent_id || "";
                 this.properties.selected_talent_id = this.selectedTalentId;
                 
                 this.filters = state.filters || {
